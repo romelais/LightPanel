@@ -1,0 +1,355 @@
+:root {
+ --azul: #2a2a72;
+ --morado: #4c2a85;
+ --rosa: #ff6ec7;
+ --celeste: #5be9ff;
+  /* Añadido para efectos de brillo */
+ --celeste-rgb: 91, 233, 255; 
+ --oscuro: #090921;
+ --texto: #fff;
+
+  /* Fuentes Profesionales */
+ --font-body: "Poppins", sans-serif;
+ --font-heading: "Montserrat", sans-serif;
+}
+
+/* Reseteo básico y smooth scroll */
+* {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+}
+
+html {
+ scroll-behavior: smooth;
+}
+
+body {
+ font-family: var(--font-body);
+ background: linear-gradient(to bottom, var(--oscuro), #030311);
+ color: var(--texto);
+ line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ padding: 1.2rem 3rem;
+ background: rgba(10,10,40,0.7); /* Ligeramente más opaco */
+ backdrop-filter: blur(10px);
+ position: fixed;
+ width: 100%;
+ z-index: 100;
+ /* Sombra sutil para despegarlo */
+ box-shadow: 0 2px 15px rgba(0, 0, 0, 0.2); 
+ transition: padding 0.3s ease;
+}
+
+.logo {
+ font-size: 1.6rem;
+ font-weight: bold;
+ font-family: var(--font-heading); /* Fuente de título */
+}
+.logo span {
+ color: var(--rosa);
+}
+
+.navbar nav a {
+ color: #ccc;
+ text-decoration: none;
+ margin: 0 1rem;
+ transition: color 0.3s ease, transform 0.3s ease;
+ font-weight: 500;
+}
+.navbar nav a:hover { 
+ color: var(--celeste); 
+ transform: translateY(-2px); /* Efecto de elevación */
+}
+
+/* Animación de fondo para Hero */
+@keyframes panBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Hero */
+.hero {
+ height: 100vh;
+ background: url('assets/fondo.webp') no-repeat center center/cover;
+ position: relative;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ overflow: hidden; /* Oculta el desborde de la animación */
+  /* Animación de paneo lento */
+ animation: panBackground 40s linear infinite;
+}
+.overlay {
+ position: absolute;
+ inset: 0;
+ background: rgba(10, 10, 40, 0.7); /* Más oscuro para mejor contraste */
+}
+.hero-content {
+ text-align: center;
+ z-index: 2;
+}
+.hero h1 {
+ font-family: var(--font-heading);
+ font-size: 4.5rem; /* Un poco más grande */
+ letter-spacing: 2px;
+ margin-bottom: 0.5rem;
+}
+.hero p {
+ font-size: 1.2rem;
+ color: #ddd;
+ margin-bottom: 2rem;
+}
+.accent {
+ color: var(--celeste);
+}
+
+/* Animación de pulso para botón */
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--celeste-rgb), 0.5); }
+ 70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(var(--celeste-rgb), 0); }
+ 100% { transform: scale(1); }
+}
+
+.btn {
+ display: inline-block;
+ background: var(--rosa);
+ color: #fff;
+ padding: 0.8rem 2rem; /* Más padding horizontal */
+ border-radius: 30px; /* Más redondeado */
+ text-decoration: none;
+ transition: all 0.3s ease;
+ font-weight: 500;
+ animation: pulse 2s infinite; /* Animación de pulso */
+ box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+.btn:hover { 
+ background: var(--celeste); 
+ color: #000; 
+ transform: scale(1.1) translateY(-3px); /* Efecto hover más notorio */
+ box-shadow: 0 6px 20px rgba(var(--celeste-rgb), 0.4);
+ animation: none; /* Detiene el pulso en hover */
+}
+
+/* General Sections */
+.section {
+ padding: 6rem 3rem; /* Aumentado padding horizontal */
+ text-align: center;
+}
+.section.dark {
+ background: #0c0c2e;
+}
+.section h2 {
+ font-family: var(--font-heading);
+ font-size: 2.5rem;
+ margin-bottom: 1rem;
+}
+.text {
+ max-width: 700px;
+ margin: 0 auto 2rem auto;
+ font-size: 1.1rem;
+ color: #ccc;
+}
+
+
+/* Cards */
+.cards {
+ display: flex;
+ justify-content: center;
+ flex-wrap: wrap;
+ gap: 2rem;
+ margin-top: 3rem;
+}
+.card {
+ background: #1a1a50;
+ width: 300px; /* Ligeramente más ancho */
+ border-radius: 20px;
+ padding: 2rem;
+ transition: transform 0.4s ease, box-shadow 0.4s ease;
+ border: 1px solid #2a2a72; /* Borde sutil */
+}
+.card:hover { 
+ transform: translateY(-12px); 
+  /* Efecto de brillo profesional */
+ box-shadow: 0 10px 30px -5px rgba(var(--celeste-rgb), 0.25);
+}
+.card img { width: 100%; border-radius: 10px; margin-bottom: 1rem; }
+.card h3 { color: var(--celeste); font-family: var(--font-heading); }
+
+/* Steps */
+.steps {
+ display: flex;
+ flex-direction: column;
+ gap: 2rem;
+ max-width: 700px;
+ margin: 3rem auto;
+ text-align: left;
+}
+.step {
+ background: #14144a;
+ padding: 1.5rem 2rem;
+ border-radius: 15px;
+ box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+ border-left: 5px solid var(--azul); /* Detalle de color */
+ transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.step:hover {
+ transform: translateX(10px);
+ box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+.step h3 { font-family: var(--font-heading); }
+
+/* Recursos */
+.grid {
+ display: flex;
+ justify-content: center;
+ gap: 3rem;
+ flex-wrap: wrap;
+ margin-top: 3rem;
+ text-align: left;
+}
+.grid h3 { color: var(--celeste); font-family: var(--font-heading); }
+.grid ul { list-style: none; }
+.grid ul li { position: relative; padding-left: 1.5rem; margin-bottom: 0.5rem; }
+/* Estilo de viñeta personalizado */
+.grid ul li::before {
+ content: '✦';
+ position: absolute;
+ left: 0;
+ top: 0;
+ color: var(--rosa);
+}
+
+
+/* Tabla de costos (Responsive) */
+.table-container {
+ max-width: 900px;
+ margin: 2rem auto;
+ overflow-x: auto; /* Permite scroll horizontal en móvil */
+ border-radius: 10px;
+ background: #151545;
+ box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+table {
+ width: 100%; /* Ocupa el 100% del contenedor */
+ min-width: 600px; /* Forza el scroll si es más pequeño */
+ border-collapse: collapse;
+ overflow: hidden;
+}
+table th, table td {
+ padding: 1.2rem 1.5rem; /* Más padding */
+ border-bottom: 1px solid #2a2a72;
+ text-align: left;
+}
+table th {
+ background: var(--morado);
+ color: #fff;
+ font-family: var(--font-heading);
+}
+table tr:last-child td {
+ border-bottom: none;
+}
+.total td {
+ font-size: 1.2rem;
+ font-weight: bold;
+ color: var(--celeste);
+}
+
+/* Equipo */
+.team {
+ display: flex;
+ justify-content: center;
+ flex-wrap: wrap;
+ gap: 1rem;
+ margin-top: 3rem;
+}
+.member {
+ background: #14144a;
+ padding: 2rem;
+ border-radius: 15px;
+ width: 250px;
+ text-align: center;
+ box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+ transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.member:hover {
+ transform: translateY(-10px);
+ box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+.member img {
+ width: 100px;
+ height: 100px;
+ border-radius: 50%;
+ margin-bottom: 1rem;
+ border: 3px solid var(--celeste);
+ object-fit: cover;
+}
+.member h3 { color: var(--celeste); font-family: var(--font-heading); }
+.member p { font-size: 0.9rem; color: #ccc; }
+
+/* Footer */
+footer {
+ background: #050515;
+ padding: 2.5rem;
+ text-align: center;
+ color: #aaa;
+ font-size: 0.9rem;
+ border-top: 1px solid #1a1a50;
+}
+
+
+/* Animaciones de Scroll (Mejoradas) */
+.fade {
+ opacity: 0;
+ transform: translateY(30px); /* Subida más sutil */
+  /* Curva de easing profesional para suavidad */
+ transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), 
+ transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.visible {
+ opacity: 1;
+ transform: translateY(0);
+}
+
+
+/* --- RESPONSIVE (Corrección de Padding) --- */
+@media (max-width: 768px) {
+.navbar {
+ padding: 1rem 1.5rem; /* Padding reducido en navbar */
+ }
+.navbar nav a {
+ margin: 0 0.5rem;
+ }
+
+.hero h1 {
+ font-size: 3rem; /* Tamaño de fuente reducido en hero */
+ }
+.hero p {
+ font-size: 1rem;
+ }
+
+ .section {
+ padding: 4rem 1.5rem; /* Padding reducido en secciones */
+ }
+
+ .card {
+ width: 90%; /* Ocupan casi todo el ancho */
+ max-width: 320px;
+ }
+
+.grid {
+ gap: 2rem;
+ padding: 0 1rem;
+ }
+ .grid > div {
+ width: 100%;
+ }
+}
